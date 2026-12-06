@@ -21,14 +21,12 @@
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/profiles.jpg" width="200" alt="Profile picker"><br><sub><b>Profiles</b><br>Person 1, Kids, add your own</sub></td>
-    <td align="center"><img src="docs/screenshots/home.jpg" width="200" alt="Home"><br><sub><b>Home</b><br>hero, rows, own bottom nav</sub></td>
-    <td align="center"><img src="docs/screenshots/trending.jpg" width="200" alt="Top 10 rows"><br><sub><b>Top 10</b><br>rank numerals on trending</sub></td>
-    <td align="center"><img src="docs/screenshots/my-list.jpg" width="200" alt="Continue watching"><br><sub><b>My List</b><br>continue watching, per profile</sub></td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/profiles.jpg" width="200" alt="Profiles">
+  <img src="docs/screenshots/home.jpg" width="200" alt="Home">
+  <img src="docs/screenshots/trending.jpg" width="200" alt="Top 10">
+  <img src="docs/screenshots/my-list.jpg" width="200" alt="My List">
+</p>
 
 ## What this is
 
