@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Netfix</string>
+    <string name="offline_title">You\'re offline</string>
+    <string name="offline_body">Check your internet connection and try again.</string>
+    <string name="retry">Retry</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_refresh">Refresh</string>
+    <string name="nav_share">Share</string>
+    <string name="nav_more">More</string>
+    <string name="lock_hint">Lock screen</string>
+</resources>

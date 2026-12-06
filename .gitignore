@@ -1,0 +1,19 @@
+# build output
+build/
+*.apk
+*.aab
+*.zip
+
+# signing material - never commit
+*.keystore
+*.jks
+keystore_password.txt
+local.properties
+
+# bundled site content (see assets/README.md)
+assets/www/
+
+# editor / os
+.idea/
+*.iml
+.DS_Store
