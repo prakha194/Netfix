@@ -22,10 +22,7 @@
 ## Screenshots
 
 <p align="center">
-  <img src="docs/screenshots/profiles.jpg" width="200" alt="Profiles">
-  <img src="docs/screenshots/home.jpg" width="200" alt="Home">
-  <img src="docs/screenshots/trending.jpg" width="200" alt="Top 10">
-  <img src="docs/screenshots/my-list.jpg" width="200" alt="My List">
+  <img src="docs/screenshots/screenshots.jpg" width="880" alt="Profiles, Home, Top 10 and My List screens">
 </p>
 
 ## What this is
