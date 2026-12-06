@@ -19,6 +19,17 @@
 
 ---
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/profiles.jpg" width="200" alt="Profile picker"><br><sub><b>Profiles</b><br>Person 1, Kids, add your own</sub></td>
+    <td align="center"><img src="docs/screenshots/home.jpg" width="200" alt="Home"><br><sub><b>Home</b><br>hero, rows, own bottom nav</sub></td>
+    <td align="center"><img src="docs/screenshots/trending.jpg" width="200" alt="Top 10 rows"><br><sub><b>Top 10</b><br>rank numerals on trending</sub></td>
+    <td align="center"><img src="docs/screenshots/my-list.jpg" width="200" alt="Continue watching"><br><sub><b>My List</b><br>continue watching, per profile</sub></td>
+  </tr>
+</table>
+
 ## What this is
 
 Netfix wraps a streaming website in a small Android app. The site supplies the
@@ -194,3 +205,17 @@ branding — a red "N" invites a trademark complaint.
 Issues and pull requests are welcome. Keep the "no dependencies" rule: if a fix
 can be done with the Android framework or a few lines of JavaScript, it should
 be. Run `./build.sh` before opening a PR — it must compile and sign cleanly.
+
+---
+
+## Support
+
+If this saved you time, you can buy me a coffee or sponsor the work:
+
+<p align="center">
+  <a href="https://github.com/sponsors/prakha194"><img src="https://img.shields.io/badge/Sponsor-GitHub-EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white" alt="Sponsor on GitHub"></a>
+  &nbsp;&nbsp;
+  <a href="https://prakha194.github.io/buy-me-a-coffee/"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy me a coffee"></a>
+</p>
+
+<p align="center"><sub>Sponsorship is optional — the code stays MIT either way.</sub></p>
