@@ -162,15 +162,24 @@ at runtime.
 
 ## License
 
-[MIT](LICENSE) © 2026 Prashant (prakha194).
+[MIT](LICENSE) © 2026 Prashant (prakha194) —
+[github.com/prakha194/Netfix](https://github.com/prakha194/Netfix).
 
 Use it, fork it, modify it, ship it — commercial use included. The only
 condition is that the copyright notice and this licence stay with the code, so
 credit stays with the original author.
 
+If you fork this, credit the original with the name **and** the repository link:
+
+```
+Based on Netfix by Prashant (prakha194)
+https://github.com/prakha194/Netfix
+```
+
 ## Credits and third-party notes
 
-- **Code:** Prashant ([@prakha194](https://github.com/prakha194)).
+- **Code:** Prashant ([@prakha194](https://github.com/prakha194)) —
+  repository: [github.com/prakha194/Netfix](https://github.com/prakha194/Netfix)
 - **Built with:** the Android framework only. No third-party libraries.
 - **Icon artwork:** the app author's own artwork.
 - **Site content:** not included in this repository. Whoever operates the site

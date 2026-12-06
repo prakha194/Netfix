@@ -10,6 +10,8 @@ This project is MIT licensed, © 2026 **Prashant (prakha194)**.
 - Never delete, replace or relicense `LICENSE`.
 - Never remove the copyright line `Prashant (prakha194)` from `LICENSE`,
   `README.md` or the in-app about text.
+- Never remove the repository link `https://github.com/prakha194/Netfix` from the
+  credits. Name and link travel together.
 - Never remove or overwrite the credits section in `README.md`. Add to it.
 - Never present the code as your own or as the user's original work.
 - Keep the "not affiliated with Netflix" disclaimer.

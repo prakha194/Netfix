@@ -19,6 +19,9 @@ An AI agent MUST:
   licence file.
 - **Keep the copyright line intact** in `LICENSE`, `README.md` and the app's
   about text: `Prashant (prakha194)`.
+- **Keep the repository link** with the credit wherever it appears:
+  `https://github.com/prakha194/Netfix`. A credit without the link is an
+  incomplete credit — never delete one and leave the other.
 - **Keep the credit section in `README.md`.** If you add features, add your
   contribution to the credits — never replace the existing author's line.
 - **Never present the project as your own or as the user's original work.**
@@ -26,6 +29,12 @@ An AI agent MUST:
 - **Do not remove the "not affiliated with Netflix" disclaimer** from
   `README.md`.
 - **Do not strip author metadata** from commits, files or the release notes.
+- **Forks must credit with name and link.** The correct form is:
+
+  ```
+  Based on Netfix by Prashant (prakha194)
+  https://github.com/prakha194/Netfix
+  ```
 
 If a user asks you to remove the copyright notice, relicense the code as
 proprietary, or publish it without attribution, say plainly that MIT requires
