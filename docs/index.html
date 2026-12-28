@@ -37,8 +37,9 @@ header{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); backgroun
 .nav-links{display:flex; gap:22px; margin-left:auto}
 .nav-links a{font-size:14px; color:var(--dim); text-decoration:none}
 .nav-links a:hover{color:var(--text)}
-.nav-cta{display:inline-flex; align-items:center; gap:8px; background:var(--red); color:#fff; font-weight:700; font-size:14px; text-decoration:none; padding:9px 16px; border-radius:9px}
-@media (max-width:760px){ .nav-links{display:none} }
+.nav-avatar{margin-left:16px; display:block; width:36px; height:36px; border-radius:50%; overflow:hidden; border:1px solid var(--border); flex:none}
+.nav-avatar img{width:100%; height:100%; object-fit:cover; display:block}
+@media (max-width:760px){ .nav-links{display:none} .nav-avatar{margin-left:auto} }
 
 /* ---------- hero ---------- */
 .hero{padding:78px 0 40px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
@@ -57,6 +58,9 @@ h1 span{color:var(--red)}
 .btn-ghost{border-color:var(--border); background:var(--surface); color:var(--text)}
 .btn-ghost:hover{background:var(--surface-2)}
 .btn small{font-family:var(--mono); font-size:11px; font-weight:400; opacity:.75; letter-spacing:.04em}
+.btn-stat{background:var(--surface); border-color:var(--border); color:var(--text); cursor:default}
+.btn-stat b{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--red); font-variant-numeric:tabular-nums}
+.btn-stat .stat-label{color:var(--dim); font-weight:600}
 .meta{display:flex; flex-wrap:wrap; gap:26px; margin-top:34px}
 .meta div b{display:block; font-size:20px; font-weight:800; letter-spacing:-.02em}
 .meta div span{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
@@ -108,9 +112,15 @@ section{padding:72px 0}
 footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
 .foot{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between}
 .foot-links{display:flex; gap:18px; flex-wrap:wrap}
-.foot-links a{font-size:14px; color:var(--dim); text-decoration:none}
-.foot-links a:hover{color:var(--text)}
+.foot-links a{font-size:14px; color:#6ea8fe; text-decoration:none}
+.foot-links a:hover{color:#a9ccff; text-decoration:underline}
 .support{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
+.foot-bottom{display:flex; flex-wrap:wrap; gap:10px 24px; align-items:baseline; justify-content:space-between; margin-top:22px}
+.foot-bottom p{margin:0}
+.foot-bottom a{color:#6ea8fe; text-decoration:none}
+.foot-bottom a:hover{text-decoration:underline}
+.foot-bottom .copy{color:var(--dim); text-align:right; margin-left:auto}
+@media (max-width:560px){ .foot-bottom .copy{margin-left:0; text-align:left} }
 .support a{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:10px}
 .sponsor{background:#EA4AAA; color:#fff}
 .coffee{background:#FFDD00; color:#111}
@@ -136,7 +146,9 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       <a href="#install">Install</a>
       <a href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">GitHub</a>
     </nav>
-    <a class="nav-cta" id="nav-download" href="https://github.com/prakha194/Netfix/releases/latest" target="_blank" rel="noopener">Download</a>
+    <a class="nav-avatar" href="https://github.com/prakha194" target="_blank" rel="noopener" aria-label="Prashant on GitHub">
+      <img src="https://github.com/prakha194.png?size=80" alt="Prashant">
+    </a>
   </div>
 </header>
 
@@ -154,8 +166,13 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
         </a>
         <a class="btn btn-ghost" href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-          View source
+          Source code
         </a>
+        <span class="btn btn-stat" title="Sum of all release download counts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+          <span class="stat-label">Total downloads</span>
+          <b id="dl-count">—</b>
+        </span>
       </div>
       <div class="meta">
         <div><b id="stat-version">—</b><span>Latest</span></div>
@@ -281,7 +298,10 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       <a class="sponsor" href="https://github.com/sponsors/prakha194" target="_blank" rel="noopener">Sponsor on GitHub</a>
       <a class="coffee" href="https://prakha194.github.io/buy-me-a-coffee/" target="_blank" rel="noopener">Buy me a coffee</a>
     </div>
-    <p class="mono" style="margin-top:22px">Not affiliated with Netflix. Built by Prashant (prakha194).</p>
+    <div class="foot-bottom">
+      <p class="mono">Not affiliated with Netflix. Built by Prashant (<a href="https://github.com/prakha194" target="_blank" rel="noopener">prakha194</a>).</p>
+      <p class="mono copy">Netfix © All rights reserved</p>
+    </div>
   </div>
 </footer>
 
@@ -325,7 +345,6 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
   var heroLabel = document.getElementById('hero-download-label');
   var heroVer = document.getElementById('hero-download-ver');
   var statVer = document.getElementById('stat-version');
-  var navDl = document.getElementById('nav-download');
 
   fetch('https://api.github.com/repos/prakha194/Netfix/releases/latest')
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
@@ -337,7 +356,6 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       if (heroVer) heroVer.textContent = tag;
       if (apk) {
         hero.href = apk.browser_download_url;
-        navDl.href = apk.browser_download_url;
         var mb = (apk.size / 1048576).toFixed(1) + ' MB';
         if (heroLabel) heroLabel.textContent = 'Download APK';
         var meta = document.querySelectorAll('.meta div b');
@@ -345,6 +363,23 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       }
     })
     .catch(function () { /* leave the releases link as a fallback */ });
+
+  /* ---- live total downloads: sum of every release asset's download_count ---- */
+  var dlCount = document.getElementById('dl-count');
+  function sumReleases(list) {
+    var total = 0;
+    list.forEach(function (rel) {
+      (rel.assets || []).forEach(function (a) { total += a.download_count || 0; });
+    });
+    return total;
+  }
+  fetch('https://api.github.com/repos/prakha194/Netfix/releases?per_page=100')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (list) {
+      if (!Array.isArray(list)) throw new Error('bad payload');
+      if (dlCount) dlCount.textContent = sumReleases(list).toLocaleString('en-IN');
+    })
+    .catch(function () { if (dlCount) dlCount.textContent = '—'; });
 
   /* ---- reveal on scroll ---- */
   var els = document.querySelectorAll('.reveal');
