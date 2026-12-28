@@ -1184,8 +1184,8 @@ public class MainActivity extends Activity {
             int n;
             while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
             in.close();
-            out.close();
             s.fsync(out);
+            out.close();
             Intent intent = new Intent(this, InstallReceiver.class);
             PendingIntent pend = PendingIntent.getBroadcast(this, id, intent,
                     PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
