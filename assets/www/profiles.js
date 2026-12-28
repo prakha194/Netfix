@@ -418,6 +418,7 @@
     var m = document.getElementById('nl-switch');
     if (m) m.remove();
     applyHeader(p);
+    takeOverSiteProfiles();
     refreshContent();
   }
 
@@ -533,11 +534,43 @@
     }
   };
 
+
+  /* ---- the site's own profile sheet is hardcoded to Person 1/2/3.
+         Hide it and point its header button at OUR profile list instead. ---- */
+  function takeOverSiteProfiles() {
+    var sheet = document.getElementById('mn-sheet');
+    if (sheet) {
+      if (sheet.style.display !== 'none') sheet.style.display = 'none';
+      sheet.classList.remove('is-open');
+    }
+    var btn = document.getElementById('mn-profile');
+    if (!btn) return;
+    if (btn.getAttribute('data-nl-own') !== '1') {
+      btn.setAttribute('data-nl-own', '1');
+      btn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        openSwitcher();
+      }, true);
+    }
+    var act = currentActive();
+    if (act) {
+      var img = btn.querySelector('img');
+      if (img) {
+        img.onerror = function () { this.onerror = null; this.src = fallbackAvatar(act.name); };
+        img.src = avatarUrl(act.avatar);
+      }
+      var sp = btn.querySelector('span');
+      if (sp) sp.textContent = act.name;
+    }
+  }
+
   function boot() {
     if (!document.querySelector('.select_users_wrapper')) return;
     render();
     installSwitchButton();
     installUpdateBox();
+    takeOverSiteProfiles();
 
     var skip = false;
     try { skip = sessionStorage.getItem('nl_skip_picker') === '1'; } catch (e) {}
@@ -581,6 +614,7 @@
         installSwitchButton();
         installUpdateBox();
       }
+      takeOverSiteProfiles();
     }).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 })();
