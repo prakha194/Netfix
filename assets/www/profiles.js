@@ -5,13 +5,21 @@
   var ACTIVE = 'nl_active';
   var AVATARS = ['images/Profile1.png', 'images/Profile2.png', 'images/Profile3.png', 'images/Profile4.png'];
   var DEFAULT = [
-    { id: 'p1', name: 'Person 1', avatar: 'images/Profile1.png' },
-    { id: 'p2', name: 'Person 2', avatar: 'images/Profile2.png' },
-    { id: 'p3', name: 'Person 3', avatar: 'images/Profile3.png' },
     { id: 'kids', name: 'Kids', avatar: 'images/Profile4.png', kids: true }
   ];
   /* these localStorage keys are kept separate for every profile */
   var SCOPED = ['myList', 'continueWatching', 'videoProgress', 'nl_ratings', 'ratings'];
+
+  /* one-time: the old default set (Person 1/2/3) is removed - Kids stays */
+  (function migrateDefaults() {
+    try {
+      if (localStorage.getItem('nl_reset_defaults') === '1') return;
+      var list = load().filter(function (p) { return p.kids || !/^p[123]$/.test(p.id); });
+      if (!list.length) list = DEFAULT.slice();
+      save(list);
+      localStorage.setItem('nl_reset_defaults', '1');
+    } catch (e) {}
+  })();
 
   function load() {
     try {
@@ -543,23 +551,76 @@
   };
 
 
-  /* ---- the site's own profile sheet is hardcoded to Person 1/2/3.
-         Hide it and point its header button at OUR profile list instead. ---- */
+  /* ---- the site's Profile sheet (App Settings / Account / Help / Sign Out)
+         is back, but its list is OUR profile list (nl_profiles) ---- */
+  function closeSheet() {
+    var sheet = document.getElementById('mn-sheet');
+    if (sheet) sheet.classList.remove('is-open');
+    document.body.classList.remove('mn-sheet-open');
+  }
+
+  function sheetSync() {
+    var sheet = document.getElementById('mn-sheet');
+    if (!sheet) return;
+    var list = load();
+    var act = currentActive() || list[0];
+    var curImg = sheet.querySelector('.mn-current img');
+    if (curImg && act) {
+      curImg.onerror = function () { this.onerror = null; this.src = fallbackAvatar(act.name); };
+      curImg.src = avatarUrl(act.avatar);
+    }
+    var nameInput = sheet.querySelector('.mn-name');
+    if (nameInput && act) nameInput.value = act.name;
+    var others = sheet.querySelector('.mn-others');
+    if (!others) return;
+    others.innerHTML = '';
+    list.forEach(function (p) {
+      if (act && p.id === act.id) return;
+      var item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'mn-other';
+      var img = document.createElement('img');
+      img.alt = '';
+      img.onerror = function () { this.onerror = null; this.src = fallbackAvatar(p.name); };
+      img.src = avatarUrl(p.avatar);
+      var text = document.createElement('span');
+      text.textContent = p.name;
+      item.appendChild(img);
+      item.appendChild(text);
+      item.onclick = function () { switchTo(p); closeSheet(); };
+      others.appendChild(item);
+    });
+    var add = document.createElement('button');
+    add.type = 'button';
+    add.className = 'mn-other';
+    add.innerHTML = '<i><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M12 3v18M3 12h18"/></svg></i><span>Add</span>';
+    add.onclick = function () { closeSheet(); openEditor(null); };
+    others.appendChild(add);
+  }
+
   function takeOverSiteProfiles() {
     var sheet = document.getElementById('mn-sheet');
-    if (sheet) {
-      if (sheet.style.display !== 'none') sheet.style.display = 'none';
-      sheet.classList.remove('is-open');
-    }
+    if (sheet && sheet.style.display === 'none') sheet.style.display = '';
     var btn = document.getElementById('mn-profile');
     if (!btn) return;
     if (btn.getAttribute('data-nl-own') !== '1') {
       btn.setAttribute('data-nl-own', '1');
-      btn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-        openSwitcher();
-      }, true);
+      btn.addEventListener('click', function () { setTimeout(sheetSync, 0); });
+      if (sheet) {
+        var edit = sheet.querySelector('.mn-edit');
+        if (edit) edit.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          var act = currentActive();
+          if (act) openEditor(act);
+        }, true);
+        var manage = sheet.querySelector('.mn-manage');
+        if (manage) manage.addEventListener('click', function (e) {
+          e.preventDefault(); e.stopImmediatePropagation();
+          closeSheet();
+          var scr = document.querySelector('.profile-screen-wrapper');
+          if (scr) { render(); scr.style.display = ''; }
+        }, true);
+      }
     }
     var act = currentActive();
     if (act) {
