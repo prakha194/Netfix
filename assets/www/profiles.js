@@ -370,8 +370,7 @@
   function openSwitcher() {
     var scr = document.querySelector('.profile-screen-wrapper');
     if (scr) {
-      render();
-      scr.style.display = '';
+      showProfileScreen();
       return;
     }
     css();
@@ -553,6 +552,11 @@
 
   /* ---- the site's Profile sheet (App Settings / Account / Help / Sign Out)
          is back, but its list is OUR profile list (nl_profiles) ---- */
+  function showProfileScreen() {
+    var scr = document.querySelector('.profile-screen-wrapper');
+    if (scr) { render(); scr.style.display = ''; }
+  }
+
   function closeSheet() {
     var sheet = document.getElementById('mn-sheet');
     if (sheet) sheet.classList.remove('is-open');
@@ -594,7 +598,7 @@
     add.type = 'button';
     add.className = 'mn-other';
     add.innerHTML = '<i><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path stroke="currentColor" stroke-width="2" d="M12 3v18M3 12h18"/></svg></i><span>Add</span>';
-    add.onclick = function () { closeSheet(); openEditor(null); };
+    add.onclick = function () { closeSheet(); showProfileScreen(); };
     others.appendChild(add);
   }
 
@@ -617,8 +621,7 @@
         if (manage) manage.addEventListener('click', function (e) {
           e.preventDefault(); e.stopImmediatePropagation();
           closeSheet();
-          var scr = document.querySelector('.profile-screen-wrapper');
-          if (scr) { render(); scr.style.display = ''; }
+          showProfileScreen();
         }, true);
       }
     }

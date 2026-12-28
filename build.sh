@@ -24,7 +24,7 @@ INLINE
 $BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/unsigned.apk -I $AJ --manifest AndroidManifest.xml \
   --java build/gen --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 42 --version-name 4.6 -A build/assets --auto-add-overlay build/res.zip
+  --version-code 43 --version-name 4.7 -A build/assets --auto-add-overlay build/res.zip
 
 $J/javac -source 8 -target 8 -nowarn -encoding UTF-8 -classpath $AJ -d build/obj \
   $(find src build/gen -name "*.java")

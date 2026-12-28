@@ -246,22 +246,25 @@
     }
   }
 
+  var tick = 0;
+
   function run() {
-    injectCss(); killBell(); fixTelegram(); killModal();
-    fixBrandIn(document.body);
-    try {
-      if (document.title && /NetOut|Netout|NETOUT/.test(document.title)) {
-        document.title = document.title.replace(/NetOut|Netout|NETOUT/g, BRAND_TO);
-      }
-    } catch (e) {}
-    syncPlayer();
-    numberRows();
-    refreshSpotlight();
-    fixImgSrc();
+    injectCss(); killBell(); syncPlayer(); numberRows(); refreshSpotlight(); fixImgSrc();
+    tick++;
+    /* the expensive whole-document scans only every 3rd tick */
+    if (tick === 1 || tick % 3 === 0) {
+      fixTelegram(); killModal();
+      try {
+        if (document.title && /NetOut|Netout|NETOUT/.test(document.title)) {
+          document.title = document.title.replace(/NetOut|Netout|NETOUT/g, BRAND_TO);
+        }
+      } catch (e) {}
+    }
   }
 
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
-  else run();
+  function firstRun() { fixBrandIn(document.body); run(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', firstRun);
+  else firstRun();
 
   try {
     var t = null;
@@ -271,7 +274,7 @@
         for (var j = 0; j < added.length; j++) fixBrandIn(added[j]);
       }
       if (t) return;
-      t = setTimeout(function () { t = null; run(); }, 400);
+      t = setTimeout(function () { t = null; run(); }, 700);
     }).observe(document.documentElement, { childList: true, subtree: true });
   } catch (e) {}
 })();
