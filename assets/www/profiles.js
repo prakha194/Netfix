@@ -358,8 +358,14 @@
     return true;
   }
 
-  /* compact switcher: only the existing profiles, no add / edit */
+  /* open the full-screen "Who's watching?" screen (tiles + pencil + Add Profile) */
   function openSwitcher() {
+    var scr = document.querySelector('.profile-screen-wrapper');
+    if (scr) {
+      render();
+      scr.style.display = '';
+      return;
+    }
     css();
     var old = document.getElementById('nl-switch');
     if (old) old.remove();
