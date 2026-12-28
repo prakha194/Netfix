@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Netfix — a native Android shell for streaming</title>
+<title>Netfix - a native Android shell for streaming</title>
 <meta name="description" content="Netfix is a native Android shell for a streaming site: profiles, player gestures, ad blocking, in-app updates. No Gradle, no third-party libraries.">
 <link rel="icon" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -50,7 +50,12 @@ h1{font-size:clamp(44px, 7vw, 82px); line-height:.95; letter-spacing:-.035em; fo
 h1 span{color:var(--red)}
 .lede{font-size:clamp(17px, 1.6vw, 20px); color:var(--dim); max-width:52ch; margin:0 0 30px}
 .lede strong{color:var(--text); font-weight:600}
-.actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.actions{display:flex; flex-direction:column; align-items:center; gap:12px; width:min(100%, 460px)}
+.actions-row{display:flex; gap:12px; width:100%}
+.actions-row .btn{flex:1 1 0; justify-content:center; min-width:0; padding:14px 16px}
+.actions-row .btn small{white-space:nowrap}
+.actions-row .btn span{white-space:nowrap}
+@media (max-width:440px){ .actions-row .btn{font-size:13px; padding:12px 8px; gap:6px} .actions-row .btn svg{width:15px;height:15px} .actions-row .btn small{display:none} }
 .btn{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; font-size:15px; padding:14px 22px; border-radius:11px; border:1px solid transparent; transition:transform .15s ease, background .15s ease}
 .btn:active{transform:scale(.98)}
 .btn-primary{background:var(--red); color:#fff}
@@ -58,7 +63,8 @@ h1 span{color:var(--red)}
 .btn-ghost{border-color:var(--border); background:var(--surface); color:var(--text)}
 .btn-ghost:hover{background:var(--surface-2)}
 .btn small{font-family:var(--mono); font-size:11px; font-weight:400; opacity:.75; letter-spacing:.04em}
-.btn-stat{background:var(--surface); border-color:var(--border); color:var(--text); cursor:default}
+.btn-stat{background:var(--surface); border-color:var(--border); color:var(--text); cursor:default;
+  padding:9px 16px; font-size:13px; font-weight:600; border-radius:999px}
 .btn-stat b{font-family:var(--mono); font-size:13px; font-weight:600; color:var(--red); font-variant-numeric:tabular-nums}
 .btn-stat .stat-label{color:var(--dim); font-weight:600}
 .meta{display:flex; flex-wrap:wrap; gap:26px; margin-top:34px}
@@ -157,25 +163,27 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
     <div>
       <div class="eyebrow"><i></i><span class="mono">Android 7.0+ · MIT · 2.9 MB</span></div>
       <h1>Your movies.<br>Your <span>screen</span>.</h1>
-      <p class="lede">Netfix is a <strong>native Android shell</strong> for a streaming site — built without Gradle and without a single third-party library. Profiles, player gestures, an orientation lock, ad blocking and in-app updates, wrapped in a 2.9 MB APK.</p>
+      <p class="lede">Netfix is a <strong>native Android shell</strong> for a streaming site - built without Gradle and without a single third-party library. Profiles, player gestures, an orientation lock, ad blocking and in-app updates, wrapped in a 2.9 MB APK.</p>
       <div class="actions">
-        <a class="btn btn-primary" id="hero-download" href="https://github.com/prakha194/Netfix/releases/latest" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
-          <span id="hero-download-label">Download APK</span>
-          <small id="hero-download-ver"></small>
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
-          Source code
-        </a>
+        <div class="actions-row">
+          <a class="btn btn-primary" id="hero-download" href="https://github.com/prakha194/Netfix/releases/latest" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+            <span id="hero-download-label">Download APK</span>
+            <small id="hero-download-ver"></small>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+            Source code
+          </a>
+        </div>
         <span class="btn btn-stat" title="Sum of all release download counts">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
-          <span class="stat-label">Total downloads</span>
-          <b id="dl-count">—</b>
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11m0 0 4-4m-4 4-4-4M4 20h16"/></svg>
+          <b id="dl-count">...</b>
+          <span class="stat-label">downloads</span>
         </span>
       </div>
       <div class="meta">
-        <div><b id="stat-version">—</b><span>Latest</span></div>
+        <div><b id="stat-version">...</b><span>Latest</span></div>
         <div><b>2.9 MB</b><span>APK size</span></div>
         <div><b>7.0+</b><span>Android</span></div>
         <div><b>MIT</b><span>Licence</span></div>
@@ -200,7 +208,7 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
         <button class="tab" data-i="2">03</button>
         <button class="tab" data-i="3">04</button>
       </div>
-      <div class="caption" id="caption">Who's watching — profiles</div>
+      <div class="caption" id="caption">Who's watching · profiles</div>
     </div>
   </section>
 
@@ -219,7 +227,7 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       <div class="card reveal">
         <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
         <h3>Gestures in the player</h3>
-        <p>Drag on the left half for brightness, the right half for volume — with a live indicator. Landscape only, never during trailers.</p>
+        <p>Drag on the left half for brightness, the right half for volume - with a live indicator. Landscape only, never during trailers.</p>
       </div>
       <div class="card reveal">
         <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
@@ -229,17 +237,17 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       <div class="card reveal">
         <svg viewBox="0 0 24 24"><path d="M4 4l16 16M9 9h6v6H9z"/><circle cx="12" cy="12" r="9"/></svg>
         <h3>Ads and popunders blocked</h3>
-        <p>Blocked at both the navigation and <code>window.open</code> level — the install popup and notification bell are gone too.</p>
+        <p>Blocked at both the navigation and <code>window.open</code> level - the install popup and notification bell are gone too.</p>
       </div>
       <div class="card reveal">
         <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
         <h3>In-app updates</h3>
-        <p>Checks GitHub releases once a day, downloads the APK with a progress bar and installs it — no browser round-trip.</p>
+        <p>Checks GitHub releases once a day, downloads the APK with a progress bar and installs it - no browser round-trip.</p>
       </div>
       <div class="card reveal">
         <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h7"/></svg>
         <h3>Disk cache</h3>
-        <p>Posters, CSS, JS and fonts come from disk for 30 days — a 60 MB cap with oldest-first trimming.</p>
+        <p>Posters, CSS, JS and fonts come from disk for 30 days - a 60 MB cap with oldest-first trimming.</p>
       </div>
     </div>
   </section>
@@ -259,7 +267,7 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       <div class="card reveal">
         <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
         <h3>MIT licensed</h3>
-        <p>Use it, fork it, modify it, ship it — just keep the credit and the repository link.</p>
+        <p>Use it, fork it, modify it, ship it - just keep the credit and the repository link.</p>
       </div>
       <div class="card reveal">
         <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
@@ -276,7 +284,7 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
       <span class="mono">Sideload · Android 7.0+</span>
     </div>
     <div class="steps">
-      <div class="step reveal"><div class="num">STEP 01</div><h3>Download the APK</h3><p>Grab the latest release from GitHub — about 2.9 MB.</p></div>
+      <div class="step reveal"><div class="num">STEP 01</div><h3>Download the APK</h3><p>Grab the latest release from GitHub - about 2.9 MB.</p></div>
       <div class="step reveal"><div class="num">STEP 02</div><h3>Allow installs</h3><p>Tap the file and allow "Install unknown apps" for your browser or file manager.</p></div>
       <div class="step reveal"><div class="num">STEP 03</div><h3>Open Netfix</h3><p>Pick a profile, or add one. Updates install themselves from inside the app.</p></div>
     </div>
@@ -311,7 +319,7 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
   var shots = document.getElementById('shots');
   var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs .tab'));
   var caption = document.getElementById('caption');
-  var labels = ["Who's watching — profiles", "Home — hero and rows", "Top 10 — rank numerals", "My List — continue watching"];
+  var labels = ["Who's watching · profiles", "Home · hero and rows", "Top 10 · rank numerals", "My List · continue watching"];
   var i = 0, timer = null, N = tabs.length;
 
   function go(n) {
@@ -377,9 +385,9 @@ footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (list) {
       if (!Array.isArray(list)) throw new Error('bad payload');
-      if (dlCount) dlCount.textContent = sumReleases(list).toLocaleString('en-IN');
+      if (dlCount) dlCount.textContent = sumReleases(list).toLocaleString('en-IN') + '+';
     })
-    .catch(function () { if (dlCount) dlCount.textContent = '—'; });
+    .catch(function () { if (dlCount) dlCount.textContent = '...'; });
 
   /* ---- reveal on scroll ---- */
   var els = document.querySelectorAll('.reveal');
