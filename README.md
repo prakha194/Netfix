@@ -25,6 +25,8 @@
   <img src="docs/screenshots/screenshots.jpg" width="880" alt="Profiles, Home, Top 10 and My List screens">
 </p>
 
+**Website:** [prakha194.github.io/Netfix](https://prakha194.github.io/Netfix/) — screenshots, features and the latest download.
+
 ## What this is
 
 Netfix wraps a streaming website in a small Android app. The site supplies the
