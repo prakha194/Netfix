@@ -12,10 +12,6 @@ rm -rf build && mkdir -p build/gen build/obj build/dex
 # stage assets: inline shellfix.js so the page never has to fetch it
 rm -rf build/assets && cp -r assets build/assets
 python3 - <<'INLINE'
-import os
-if not os.path.exists("build/assets/www/index.html"):
-    print("no bundled site in assets/www - skipping inline")
-    raise SystemExit(0)
 html = open("build/assets/www/index.html", encoding="utf-8").read()
 for src, tag in (("shellfix.js", "nl-shellfix-inline"), ("profiles.js", "nl-profiles-inline")):
     js = open("assets/www/" + src, encoding="utf-8").read()
@@ -28,7 +24,7 @@ INLINE
 $BT/aapt2 compile --dir res -o build/res.zip
 $BT/aapt2 link -o build/unsigned.apk -I $AJ --manifest AndroidManifest.xml \
   --java build/gen --min-sdk-version 24 --target-sdk-version 34 \
-  --version-code 33 --version-name 3.7 -A build/assets --auto-add-overlay build/res.zip
+  --version-code 34 --version-name 3.8 -A build/assets --auto-add-overlay build/res.zip
 
 $J/javac -source 8 -target 8 -nowarn -encoding UTF-8 -classpath $AJ -d build/obj \
   $(find src build/gen -name "*.java")

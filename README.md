@@ -60,6 +60,13 @@ just the Android framework, `javac`, `d8` and `aapt2`.
 - Fullscreen video, YouTube embeds play (a plain Chrome UA is sent, because
   YouTube's embed player refuses a WebView UA)
 
+**Updates**
+- In-app update checker against GitHub releases: manual button on the profile
+  page (spinner while checking), plus an automatic check once a day
+- "No updates — checked at <time>" when current, otherwise an update dialog
+- Downloads the release APK in-app with a live progress bar and installs it
+  through `PackageInstaller` (no browser round-trip)
+
 **Web layer**
 - Ads and popunders blocked by host allowlist at both the navigation and the
   `window.open` level

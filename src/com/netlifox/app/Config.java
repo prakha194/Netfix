@@ -4,7 +4,7 @@ package com.netlifox.app;
 public final class Config {
 
     /** The live site. Used for streaming and anything not bundled. */
-    public static final String HOME_URL = "https://netout.pages.dev/home";
+    public static final String HOME_URL = "https://netout-app.pages.dev/home";
 
     /**
      * true  -> if assets/www/index.html exists, the app opens that bundled
@@ -19,7 +19,7 @@ public final class Config {
      * Hosts that stay inside the app. Anything else (t.me, youtube.com,
      * payment pages...) opens in the real app or browser instead.
      */
-    public static final String[] INTERNAL_HOSTS = { "netout.pages.dev" };
+    public static final String[] INTERNAL_HOSTS = { "netout-app.pages.dev", "netout.pages.dev" };
 
     /**
      * Ad / popunder hosts. Any navigation or sub-resource request to these is
@@ -47,7 +47,7 @@ public final class Config {
     public static final boolean ENABLE_DISK_CACHE = true;
 
     /** How long a cached asset stays fresh (7 days). */
-    public static final long ASSET_TTL_MS = 7L * 24 * 60 * 60 * 1000;
+    public static final long ASSET_TTL_MS = 30L * 24 * 60 * 60 * 1000;
 
     /** Appended to the WebView user agent, so your server can detect the app. */
     public static final String UA_SUFFIX = "Netfix/2.6";

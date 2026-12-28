@@ -10,8 +10,10 @@ build/
 keystore_password.txt
 local.properties
 
-# bundled site content (see assets/README.md)
-assets/www/
+# bundled site content (third-party) - but our own scripts are tracked
+assets/www/*
+!assets/www/shellfix.js
+!assets/www/profiles.js
 
 # editor / os
 .idea/

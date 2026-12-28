@@ -3,13 +3,18 @@ package com.netlifox.app;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.app.DownloadManager;
+import android.app.PendingIntent;
+import android.app.ProgressDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
+import android.content.SharedPreferences;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.content.pm.ActivityInfo;
+import android.content.pm.PackageInfo;
+import android.content.pm.PackageInstaller;
 import android.content.res.Configuration;
 import android.media.AudioManager;
 import android.provider.Settings;
@@ -53,9 +58,11 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStreamReader;
+import java.io.OutputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
+import org.json.JSONArray;
 import org.json.JSONObject;
 import android.widget.Toast;
 
@@ -81,6 +88,13 @@ public class MainActivity extends Activity {
     private float downX, downY, gestureStartValue;
     private ImageView lockBtn;
     private boolean orientationLocked = false;
+
+    /* ---------------- update checker ---------------- */
+    private static final String UPDATE_API =
+            "https://api.github.com/repos/prakha194/Netfix/releases/latest";
+    private static final String UPDATE_PREFS = "netfix_update";
+    private boolean updateBusy = false;
+    private ProgressDialog updateProgress;
 
     private View hud;
     private TextView hudLabel;
@@ -111,6 +125,7 @@ public class MainActivity extends Activity {
         shellFixJs = readAsset("www/shellfix.js");
         profilesJs = readAsset("www/profiles.js");
         setupShell();
+        maybeAutoCheckUpdate();
 
         if (state != null) {
             web.restoreState(state);
@@ -542,6 +557,13 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void checkForUpdate() {
+            runOnUiThread(new Runnable() {
+                public void run() { MainActivity.this.checkForUpdate(true); }
+            });
+        }
+
+        @JavascriptInterface
         public void setPlayerActive(final boolean active) {
             playerActive = active;
             runOnUiThread(new Runnable() {
@@ -948,6 +970,230 @@ public class MainActivity extends Activity {
                 break;
         }
         return super.dispatchTouchEvent(ev);
+    }
+
+
+    /* ------------------------------------------------------------------ */
+    /* Update checker: compares the installed versionName with the latest  */
+    /* GitHub release (tag_name), downloads the APK and installs it.       */
+    /* ------------------------------------------------------------------ */
+
+    private String installedVersion() {
+        try {
+            PackageInfo pi = getPackageManager().getPackageInfo(getPackageName(), 0);
+            return pi.versionName == null ? "0" : pi.versionName;
+        } catch (Exception e) {
+            return "0";
+        }
+    }
+
+    private static int[] verParts(String v) {
+        int[] out = new int[3];
+        if (v == null) return out;
+        String[] p = v.replaceAll("[^0-9.]", "").split("\\.");
+        for (int i = 0; i < 3 && i < p.length; i++) {
+            try { out[i] = Integer.parseInt(p[i]); } catch (Exception e) { }
+        }
+        return out;
+    }
+
+    private static boolean isNewer(String latest, String current) {
+        int[] a = verParts(latest), b = verParts(current);
+        for (int i = 0; i < 3; i++) {
+            if (a[i] != b[i]) return a[i] > b[i];
+        }
+        return false;
+    }
+
+    private void maybeAutoCheckUpdate() {
+        long last = getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE).getLong("last_check", 0L);
+        if (System.currentTimeMillis() - last > 24L * 60 * 60 * 1000) {
+            checkForUpdate(false);
+        }
+    }
+
+    private void checkForUpdate(final boolean manual) {
+        if (updateBusy) return;
+        updateBusy = true;
+        new Thread(new Runnable() {
+            public void run() {
+                String body = null;
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(UPDATE_API).openConnection();
+                    c.setConnectTimeout(12000);
+                    c.setReadTimeout(12000);
+                    c.setRequestProperty("User-Agent", Config.UA_SUFFIX);
+                    c.setRequestProperty("Accept", "application/vnd.github+json");
+                    if (c.getResponseCode() == 200) {
+                        BufferedReader r = new BufferedReader(
+                                new InputStreamReader(c.getInputStream(), "UTF-8"));
+                        StringBuilder sb = new StringBuilder();
+                        String line;
+                        while ((line = r.readLine()) != null) sb.append(line);
+                        r.close();
+                        body = sb.toString();
+                    }
+                    c.disconnect();
+                } catch (Exception e) {
+                    body = null;
+                }
+
+                String ver = null, apk = null;
+                if (body != null) {
+                    try {
+                        JSONObject o = new JSONObject(body);
+                        ver = o.optString("tag_name", "").replaceFirst("^[vV]", "");
+                        JSONArray arr = o.optJSONArray("assets");
+                        if (arr != null) {
+                            for (int i = 0; i < arr.length(); i++) {
+                                JSONObject a = arr.getJSONObject(i);
+                                String n = a.optString("name", "");
+                                if (n.toLowerCase().endsWith(".apk")) {
+                                    apk = a.optString("browser_download_url", "");
+                                    break;
+                                }
+                            }
+                        }
+                        if (ver != null && ver.length() == 0) ver = null;
+                    } catch (Exception e) {
+                        ver = null;
+                    }
+                }
+
+                final String fVer = ver, fApk = apk;
+                final boolean newer = ver != null && isNewer(ver, installedVersion());
+                final String time = new java.text.SimpleDateFormat("d MMM, h:mm a",
+                        java.util.Locale.getDefault()).format(new java.util.Date());
+
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        updateBusy = false;
+                        getSharedPreferences(UPDATE_PREFS, MODE_PRIVATE)
+                                .edit().putLong("last_check", System.currentTimeMillis()).apply();
+                        if (fVer == null) {
+                            notifyUpdateJs("error", "", "");
+                            return;
+                        }
+                        if (newer) {
+                            notifyUpdateJs("update", fVer, time);
+                            showUpdateDialog(fVer, fApk);
+                        } else {
+                            notifyUpdateJs("latest", fVer, time);
+                        }
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void notifyUpdateJs(String status, String version, String time) {
+        if (web == null) return;
+        String js = "window.nlUpdateChecked && window.nlUpdateChecked("
+                + JSONObject.quote(status) + "," + JSONObject.quote(version)
+                + "," + JSONObject.quote(time) + ");";
+        web.evaluateJavascript(js, null);
+    }
+
+    private void showUpdateDialog(final String version, final String apkUrl) {
+        if (isFinishing() || apkUrl == null || apkUrl.length() == 0) return;
+        new AlertDialog.Builder(this)
+                .setTitle("Update available")
+                .setMessage("Netfix " + version + " is available. Download and install now?")
+                .setPositiveButton("Update", new DialogInterface.OnClickListener() {
+                    public void onClick(DialogInterface d, int w) { startUpdateDownload(apkUrl, version); }
+                })
+                .setNegativeButton("Later", null)
+                .show();
+    }
+
+    private void startUpdateDownload(final String url, final String version) {
+        final ProgressDialog pd = new ProgressDialog(this);
+        pd.setMessage("Downloading Netfix " + version + "…");
+        pd.setProgressStyle(ProgressDialog.STYLE_HORIZONTAL);
+        pd.setMax(100);
+        pd.setCancelable(false);
+        pd.show();
+        updateProgress = pd;
+
+        new Thread(new Runnable() {
+            public void run() {
+                File out = new File(getFilesDir(), "update.apk");
+                boolean ok = false;
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setConnectTimeout(15000);
+                    c.setReadTimeout(30000);
+                    c.setRequestProperty("User-Agent", Config.UA_SUFFIX);
+                    c.setInstanceFollowRedirects(true);
+                    if (c.getResponseCode() == 200) {
+                        long total = c.getContentLengthLong();
+                        java.io.InputStream in = c.getInputStream();
+                        FileOutputStream fo = new FileOutputStream(out);
+                        byte[] buf = new byte[16384];
+                        long done = 0;
+                        int n;
+                        while ((n = in.read(buf)) > 0) {
+                            fo.write(buf, 0, n);
+                            done += n;
+                            if (total > 0) {
+                                final int pct = (int) (done * 100 / total);
+                                runOnUiThread(new Runnable() {
+                                    public void run() { if (updateProgress != null) updateProgress.setProgress(pct); }
+                                });
+                            }
+                        }
+                        fo.close();
+                        in.close();
+                        ok = true;
+                    }
+                    c.disconnect();
+                } catch (Exception e) {
+                    ok = false;
+                }
+
+                final boolean success = ok;
+                runOnUiThread(new Runnable() {
+                    public void run() {
+                        if (updateProgress != null) { updateProgress.dismiss(); updateProgress = null; }
+                        if (success) installUpdateApk(out);
+                        else Toast.makeText(MainActivity.this, "Download failed", Toast.LENGTH_LONG).show();
+                    }
+                });
+            }
+        }).start();
+    }
+
+    private void installUpdateApk(File apk) {
+        try {
+            if (Build.VERSION.SDK_INT >= 26 && !getPackageManager().canRequestPackageInstalls()) {
+                Toast.makeText(this, "Allow installs from Netfix, then tap Update again", Toast.LENGTH_LONG).show();
+                Intent i = new Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                        Uri.parse("package:" + getPackageName()));
+                startActivity(i);
+                return;
+            }
+            PackageInstaller pi = getPackageManager().getPackageInstaller();
+            PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(
+                    PackageInstaller.SessionParams.MODE_FULL_INSTALL);
+            p.setSize(apk.length());
+            int id = pi.createSession(p);
+            PackageInstaller.Session s = pi.openSession(id);
+            FileInputStream in = new FileInputStream(apk);
+            OutputStream out = s.openWrite("base.apk", 0, apk.length());
+            byte[] buf = new byte[16384];
+            int n;
+            while ((n = in.read(buf)) > 0) out.write(buf, 0, n);
+            in.close();
+            out.close();
+            s.fsync(out);
+            Intent intent = new Intent(this, InstallReceiver.class);
+            PendingIntent pend = PendingIntent.getBroadcast(this, id, intent,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            s.commit(pend.getIntentSender());
+            s.close();
+        } catch (Exception e) {
+            Toast.makeText(this, "Install failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+        }
     }
 
     /* ------------------------------------------------------------------ */
