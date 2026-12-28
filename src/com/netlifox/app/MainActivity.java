@@ -1125,12 +1125,25 @@ public class MainActivity extends Activity {
                 File out = new File(getFilesDir(), "update.apk");
                 boolean ok = false;
                 try {
-                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
-                    c.setConnectTimeout(15000);
-                    c.setReadTimeout(30000);
-                    c.setRequestProperty("User-Agent", Config.UA_SUFFIX);
-                    c.setInstanceFollowRedirects(true);
-                    if (c.getResponseCode() == 200) {
+                    String current = url;
+                    HttpURLConnection c = null;
+                    for (int hop = 0; hop < 6; hop++) {
+                        c = (HttpURLConnection) new URL(current).openConnection();
+                        c.setConnectTimeout(15000);
+                        c.setReadTimeout(30000);
+                        c.setRequestProperty("User-Agent", Config.UA_SUFFIX);
+                        c.setInstanceFollowRedirects(false);
+                        int code = c.getResponseCode();
+                        if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+                            String loc = c.getHeaderField("Location");
+                            c.disconnect();
+                            if (loc == null) break;
+                            current = loc;
+                            continue;
+                        }
+                        break;
+                    }
+                    if (c != null && c.getResponseCode() == 200) {
                         long total = c.getContentLengthLong();
                         java.io.InputStream in = c.getInputStream();
                         FileOutputStream fo = new FileOutputStream(out);
@@ -1157,15 +1170,31 @@ public class MainActivity extends Activity {
                 }
 
                 final boolean success = ok;
+                final boolean looksApk = looksLikeApk(out);
                 runOnUiThread(new Runnable() {
                     public void run() {
                         if (updateProgress != null) { updateProgress.dismiss(); updateProgress = null; }
-                        if (success) installUpdateApk(out);
+                        if (success && looksApk) installUpdateApk(out);
+                        else if (success) Toast.makeText(MainActivity.this,
+                                "Downloaded file is not an APK", Toast.LENGTH_LONG).show();
                         else Toast.makeText(MainActivity.this, "Download failed", Toast.LENGTH_LONG).show();
                     }
                 });
             }
         }).start();
+    }
+
+    private static boolean looksLikeApk(File f) {
+        try {
+            if (f == null || f.length() < 100000) return false;
+            FileInputStream in = new FileInputStream(f);
+            byte[] b = new byte[2];
+            int n = in.read(b);
+            in.close();
+            return n == 2 && b[0] == 'P' && b[1] == 'K';
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     private void installUpdateApk(File apk) {
@@ -1178,6 +1207,11 @@ public class MainActivity extends Activity {
                 return;
             }
             PackageInstaller pi = getPackageManager().getPackageInstaller();
+            try {
+                for (PackageInstaller.SessionInfo si : pi.getMySessions()) {
+                    pi.abandonSession(si.getSessionId());
+                }
+            } catch (Exception ignored) { }
             PackageInstaller.SessionParams p = new PackageInstaller.SessionParams(
                     PackageInstaller.SessionParams.MODE_FULL_INSTALL);
             p.setSize(apk.length());
@@ -1192,8 +1226,9 @@ public class MainActivity extends Activity {
             s.fsync(out);
             out.close();
             Intent intent = new Intent(this, InstallReceiver.class);
-            PendingIntent pend = PendingIntent.getBroadcast(this, id, intent,
-                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            int flags = PendingIntent.FLAG_UPDATE_CURRENT;
+            if (Build.VERSION.SDK_INT >= 31) flags |= PendingIntent.FLAG_MUTABLE;
+            PendingIntent pend = PendingIntent.getBroadcast(this, id, intent, flags);
             s.commit(pend.getIntentSender());
             s.close();
         } catch (Exception e) {
@@ -1255,6 +1290,7 @@ public class MainActivity extends Activity {
 
     @Override
     protected void onResume() {
+        maybeAutoCheckUpdate();
         super.onResume();
         web.onResume();
     }
