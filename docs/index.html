@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netfix — a native Android shell for streaming</title>
+<meta name="description" content="Netfix is a native Android shell for a streaming site: profiles, player gestures, ad blocking, in-app updates. No Gradle, no third-party libraries.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Azeret+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --surface:#0f0f10; --surface-2:#161618; --border:rgba(255,255,255,.09);
+  --text:#f4f4f5; --dim:#9b9ba1; --red:#E0242B; --red-soft:rgba(224,36,43,.14); --red-line:rgba(224,36,43,.35);
+  --font: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --mono: "Azeret Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+  font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 520px at 78% -12%, rgba(224,36,43,.16), transparent 60%),
+                   radial-gradient(800px 420px at 0% 22%, rgba(224,36,43,.07), transparent 70%);
+  background-repeat:no-repeat;
+}
+a{color:inherit}
+.wrap{width:min(1120px, 92vw); margin-inline:auto}
+.mono{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+
+/* ---------- header ---------- */
+header{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:rgba(7,7,7,.72); border-bottom:1px solid var(--border)}
+.nav{display:flex; align-items:center; gap:18px; height:64px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em; text-decoration:none}
+.brand img{width:30px; height:30px; border-radius:8px}
+.nav-links{display:flex; gap:22px; margin-left:auto}
+.nav-links a{font-size:14px; color:var(--dim); text-decoration:none}
+.nav-links a:hover{color:var(--text)}
+.nav-cta{display:inline-flex; align-items:center; gap:8px; background:var(--red); color:#fff; font-weight:700; font-size:14px; text-decoration:none; padding:9px 16px; border-radius:9px}
+@media (max-width:760px){ .nav-links{display:none} }
+
+/* ---------- hero ---------- */
+.hero{padding:78px 0 40px; display:grid; grid-template-columns:1.15fr .85fr; gap:48px; align-items:center}
+@media (max-width:900px){ .hero{grid-template-columns:1fr; padding-top:52px} }
+.eyebrow{display:inline-flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:7px 14px; margin-bottom:22px}
+.eyebrow i{width:7px; height:7px; border-radius:50%; background:var(--red); display:block}
+h1{font-size:clamp(44px, 7vw, 82px); line-height:.95; letter-spacing:-.035em; font-weight:800; margin:0 0 20px}
+h1 span{color:var(--red)}
+.lede{font-size:clamp(17px, 1.6vw, 20px); color:var(--dim); max-width:52ch; margin:0 0 30px}
+.lede strong{color:var(--text); font-weight:600}
+.actions{display:flex; flex-wrap:wrap; gap:12px; align-items:center}
+.btn{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; font-size:15px; padding:14px 22px; border-radius:11px; border:1px solid transparent; transition:transform .15s ease, background .15s ease}
+.btn:active{transform:scale(.98)}
+.btn-primary{background:var(--red); color:#fff}
+.btn-primary:hover{background:#f12a32}
+.btn-ghost{border-color:var(--border); background:var(--surface); color:var(--text)}
+.btn-ghost:hover{background:var(--surface-2)}
+.btn small{font-family:var(--mono); font-size:11px; font-weight:400; opacity:.75; letter-spacing:.04em}
+.meta{display:flex; flex-wrap:wrap; gap:26px; margin-top:34px}
+.meta div b{display:block; font-size:20px; font-weight:800; letter-spacing:-.02em}
+.meta div span{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim)}
+
+/* ---------- phone mockup ---------- */
+.phone-stage{display:flex; flex-direction:column; align-items:center; gap:18px}
+.phone{
+  position:relative; width:min(300px, 78vw); aspect-ratio:9/19.3;
+  border-radius:42px; padding:11px;
+  background:linear-gradient(160deg,#2a2a2d,#0d0d0f 55%);
+  box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 30px 60px -18px rgba(0,0,0,.85), 0 0 90px -30px rgba(224,36,43,.55);
+}
+.phone::before{content:""; position:absolute; inset:3px; border-radius:39px; border:1px solid rgba(255,255,255,.06); pointer-events:none}
+.phone-screen{position:relative; width:100%; height:100%; border-radius:32px; overflow:hidden; background:#000}
+.phone-notch{position:absolute; top:11px; left:50%; transform:translateX(-50%); width:88px; height:22px; border-radius:14px; background:#050505; z-index:3}
+.shots{display:flex; height:100%; transition:transform .6s cubic-bezier(.22,.8,.25,1)}
+.shot{min-width:100%; height:100%; object-fit:cover; object-position:top; user-select:none; -webkit-user-drag:none}
+.tabs{display:flex; gap:8px}
+.tab{font-family:var(--mono); font-size:12px; color:var(--dim); background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:6px 12px; cursor:pointer; transition:.2s}
+.tab.is-active{color:#fff; border-color:var(--red-line); background:var(--red-soft)}
+.caption{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--dim); min-height:16px; text-align:center}
+
+/* ---------- sections ---------- */
+section{padding:72px 0}
+.sec-head{display:flex; align-items:baseline; gap:16px; margin-bottom:34px; border-bottom:1px solid var(--border); padding-bottom:16px}
+.sec-head h2{font-size:clamp(26px, 3.4vw, 40px); letter-spacing:-.03em; margin:0; font-weight:800}
+.sec-head > .mono:last-child{margin-left:auto}
+
+/* features */
+.features{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px}
+@media (max-width:900px){ .features{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .features{grid-template-columns:1fr} }
+.card{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px 20px; min-width:0}
+.card svg{width:22px; height:22px; stroke:var(--red); fill:none; stroke-width:1.8; margin-bottom:14px}
+.card h3{font-size:17px; margin:0 0 6px; letter-spacing:-.01em}
+.card p{margin:0; color:var(--dim); font-size:14.5px}
+.card.wide{grid-column:span 2}
+@media (max-width:560px){ .card.wide{grid-column:span 1} }
+
+/* steps */
+.steps{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+@media (max-width:760px){ .steps{grid-template-columns:1fr} }
+.step{background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px}
+.step .num{font-family:var(--mono); font-size:12px; color:var(--red); letter-spacing:.1em}
+.step h3{margin:10px 0 6px; font-size:17px}
+.step p{margin:0; color:var(--dim); font-size:14.5px}
+
+/* footer */
+footer{border-top:1px solid var(--border); padding:44px 0 60px; margin-top:30px}
+.foot{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between}
+.foot-links{display:flex; gap:18px; flex-wrap:wrap}
+.foot-links a{font-size:14px; color:var(--dim); text-decoration:none}
+.foot-links a:hover{color:var(--text)}
+.support{display:flex; gap:10px; flex-wrap:wrap; margin-top:26px}
+.support a{display:inline-flex; align-items:center; gap:8px; font-size:13px; font-weight:700; text-decoration:none; padding:10px 16px; border-radius:10px}
+.sponsor{background:#EA4AAA; color:#fff}
+.coffee{background:#FFDD00; color:#111}
+
+/* reveal */
+.reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+.reveal.in{opacity:1; transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1; transform:none; transition:none}
+  .shots{transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><img src="icon.png" alt="Netfix icon">Netfix</a>
+    <nav class="nav-links">
+      <a href="#screens">Screens</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <a class="nav-cta" id="nav-download" href="https://github.com/prakha194/Netfix/releases/latest" target="_blank" rel="noopener">Download</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <div>
+      <div class="eyebrow"><i></i><span class="mono">Android 7.0+ · MIT · 2.9 MB</span></div>
+      <h1>Your movies.<br>Your <span>screen</span>.</h1>
+      <p class="lede">Netfix is a <strong>native Android shell</strong> for a streaming site — built without Gradle and without a single third-party library. Profiles, player gestures, an orientation lock, ad blocking and in-app updates, wrapped in a 2.9 MB APK.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="hero-download" href="https://github.com/prakha194/Netfix/releases/latest" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16"/></svg>
+          <span id="hero-download-label">Download APK</span>
+          <small id="hero-download-ver"></small>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+          View source
+        </a>
+      </div>
+      <div class="meta">
+        <div><b id="stat-version">—</b><span>Latest</span></div>
+        <div><b>2.9 MB</b><span>APK size</span></div>
+        <div><b>7.0+</b><span>Android</span></div>
+        <div><b>MIT</b><span>Licence</span></div>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="phone" id="phone">
+        <div class="phone-notch"></div>
+        <div class="phone-screen">
+          <div class="shots" id="shots">
+            <img class="shot" src="screenshots/profiles.jpg" alt="Who's watching? profile picker">
+            <img class="shot" src="screenshots/home.jpg" alt="Home screen with hero and rows">
+            <img class="shot" src="screenshots/trending.jpg" alt="Top 10 trending row with rank numerals">
+            <img class="shot" src="screenshots/my-list.jpg" alt="My list and continue watching">
+          </div>
+        </div>
+      </div>
+      <div class="tabs" id="tabs">
+        <button class="tab is-active" data-i="0">01</button>
+        <button class="tab" data-i="1">02</button>
+        <button class="tab" data-i="2">03</button>
+        <button class="tab" data-i="3">04</button>
+      </div>
+      <div class="caption" id="caption">Who's watching — profiles</div>
+    </div>
+  </section>
+
+  <section class="wrap" id="screens">
+    <div class="sec-head">
+      <span class="mono">01</span>
+      <h2>Screens</h2>
+      <span class="mono">Swipe or tap the tabs</span>
+    </div>
+    <div class="features">
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></svg>
+        <h3>Profiles with their own space</h3>
+        <p>Each profile keeps its own list, resume points and ratings. Kids is always there; add, rename or delete with the pencil.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>Gestures in the player</h3>
+        <p>Drag on the left half for brightness, the right half for volume — with a live indicator. Landscape only, never during trailers.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+        <h3>Orientation lock</h3>
+        <p>Freeze rotation and swallow stray taps. In landscape, portrait is refused until the player closes.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M4 4l16 16M9 9h6v6H9z"/><circle cx="12" cy="12" r="9"/></svg>
+        <h3>Ads and popunders blocked</h3>
+        <p>Blocked at both the navigation and <code>window.open</code> level — the install popup and notification bell are gone too.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>
+        <h3>In-app updates</h3>
+        <p>Checks GitHub releases once a day, downloads the APK with a progress bar and installs it — no browser round-trip.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h4M7 13h7"/></svg>
+        <h3>Disk cache</h3>
+        <p>Posters, CSS, JS and fonts come from disk for 30 days — a 60 MB cap with oldest-first trimming.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="features">
+    <div class="sec-head">
+      <span class="mono">02</span>
+      <h2>Under the hood</h2>
+      <span class="mono">No Gradle · no AndroidX</span>
+    </div>
+    <div class="features">
+      <div class="card wide reveal">
+        <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        <h3>A build you can read in one sitting</h3>
+        <p>One shell script runs <code>aapt2 → javac → d8 → zipalign → apksigner</code>. Java 8 source level, framework APIs only, ES5 in the injected scripts. The whole app is a splash activity, one WebView activity and two small scripts.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg>
+        <h3>MIT licensed</h3>
+        <p>Use it, fork it, modify it, ship it — just keep the credit and the repository link.</p>
+      </div>
+      <div class="card reveal">
+        <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+        <h3>Top-10 numerals</h3>
+        <p>Outlined rank numerals on the trending rows, sized to the poster like the site.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="install">
+    <div class="sec-head">
+      <span class="mono">03</span>
+      <h2>Install</h2>
+      <span class="mono">Sideload · Android 7.0+</span>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><div class="num">STEP 01</div><h3>Download the APK</h3><p>Grab the latest release from GitHub — about 2.9 MB.</p></div>
+      <div class="step reveal"><div class="num">STEP 02</div><h3>Allow installs</h3><p>Tap the file and allow "Install unknown apps" for your browser or file manager.</p></div>
+      <div class="step reveal"><div class="num">STEP 03</div><h3>Open Netfix</h3><p>Pick a profile, or add one. Updates install themselves from inside the app.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="#top"><img src="icon.png" alt="">Netfix</a>
+      <div class="foot-links">
+        <a href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/prakha194/Netfix/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/prakha194/Netfix/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a>
+        <a href="https://github.com/prakha194/Netfix/blob/main/README.md" target="_blank" rel="noopener">Readme</a>
+      </div>
+    </div>
+    <div class="support">
+      <a class="sponsor" href="https://github.com/sponsors/prakha194" target="_blank" rel="noopener">Sponsor on GitHub</a>
+      <a class="coffee" href="https://prakha194.github.io/buy-me-a-coffee/" target="_blank" rel="noopener">Buy me a coffee</a>
+    </div>
+    <p class="mono" style="margin-top:22px">Not affiliated with Netflix. Built by Prashant (prakha194).</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  /* ---- screenshot carousel ---- */
+  var shots = document.getElementById('shots');
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('#tabs .tab'));
+  var caption = document.getElementById('caption');
+  var labels = ["Who's watching — profiles", "Home — hero and rows", "Top 10 — rank numerals", "My List — continue watching"];
+  var i = 0, timer = null, N = tabs.length;
+
+  function go(n) {
+    i = (n + N) % N;
+    shots.style.transform = 'translateX(' + (-i * 100) + '%)';
+    tabs.forEach(function (t, k) { t.classList.toggle('is-active', k === i); });
+    caption.textContent = labels[i];
+  }
+  function start() { stop(); timer = setInterval(function () { go(i + 1); }, 4200); }
+  function stop() { if (timer) clearInterval(timer); timer = null; }
+
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () { go(Number(t.dataset.i)); start(); });
+  });
+
+  /* swipe */
+  var sx = null;
+  var phone = document.getElementById('phone');
+  phone.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; stop(); }, { passive: true });
+  phone.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+    sx = null; start();
+  });
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) start(); else go(0);
+
+  /* ---- latest release from GitHub ---- */
+  var hero = document.getElementById('hero-download');
+  var heroLabel = document.getElementById('hero-download-label');
+  var heroVer = document.getElementById('hero-download-ver');
+  var statVer = document.getElementById('stat-version');
+  var navDl = document.getElementById('nav-download');
+
+  fetch('https://api.github.com/repos/prakha194/Netfix/releases/latest')
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (rel) {
+      var tag = rel.tag_name || '';
+      var apk = null;
+      (rel.assets || []).forEach(function (a) { if (/\.apk$/i.test(a.name)) apk = a; });
+      if (statVer) statVer.textContent = tag;
+      if (heroVer) heroVer.textContent = tag;
+      if (apk) {
+        hero.href = apk.browser_download_url;
+        navDl.href = apk.browser_download_url;
+        var mb = (apk.size / 1048576).toFixed(1) + ' MB';
+        if (heroLabel) heroLabel.textContent = 'Download APK';
+        var meta = document.querySelectorAll('.meta div b');
+        if (meta.length) meta[1].textContent = mb;
+      }
+    })
+    .catch(function () { /* leave the releases link as a fallback */ });
+
+  /* ---- reveal on scroll ---- */
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: .15 });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add('in'); });
+  }
+})();
+</script>
+</body>
+</html>
