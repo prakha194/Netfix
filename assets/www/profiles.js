@@ -471,7 +471,7 @@
     var note = document.createElement('div');
     note.id = 'nl-update-note';
     note.style.cssText = 'color:#9aa0a6;font-size:12px;margin-top:3px';
-    note.textContent = 'You are on Netfix ' + '3.7';
+    note.textContent = 'You are on Netfix ' + (window.__nlAppVersion || '');
     left.appendChild(title);
     left.appendChild(note);
 
@@ -504,6 +504,14 @@
     box.appendChild(btn);
     banner.parentNode.insertBefore(box, banner);
   }
+
+  window.__nlSetVersion = function (v) {
+    window.__nlAppVersion = v;
+    var note = document.getElementById('nl-update-note');
+    if (note && /^You are on Netfix/.test(note.textContent)) {
+      note.textContent = 'You are on Netfix ' + v;
+    }
+  };
 
   window.nlUpdateChecked = function (status, version, time) {
     var btn = document.getElementById('nl-update-btn');

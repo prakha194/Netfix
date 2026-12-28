@@ -228,6 +228,24 @@
   }
 
 
+
+  /* Relative image paths ("images/Profile1.png") fail to resolve in the new
+     profile sheet / header, so make them absolute asset URLs. */
+  function fixImgSrc() {
+    var base = location.protocol === 'file:'
+      ? location.href.substring(0, location.href.lastIndexOf('/') + 1)
+      : location.origin + '/';
+    var imgs = document.querySelectorAll('img[src]');
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      var src = im.getAttribute('src') || '';
+      if (!src || src.indexOf('data:') === 0 || src.indexOf('http') === 0 ||
+          src.indexOf('file:') === 0 || src.indexOf('content:') === 0 ||
+          src.indexOf('//') === 0) continue;
+      im.src = base + src.replace(/^\.?\//, '');
+    }
+  }
+
   function run() {
     injectCss(); killBell(); fixTelegram(); killModal();
     fixBrandIn(document.body);
@@ -239,6 +257,7 @@
     syncPlayer();
     numberRows();
     refreshSpotlight();
+    fixImgSrc();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);

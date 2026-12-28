@@ -207,6 +207,11 @@ public class MainActivity extends Activity {
             @Override
             public void onPageFinished(WebView v, String url) {
                 bar.setVisibility(View.GONE);
+                if (web != null) {
+                    String vq = JSONObject.quote(installedVersion());
+                    web.evaluateJavascript("window.__nlSetVersion ? window.__nlSetVersion(" + vq
+                            + ") : (window.__nlAppVersion = " + vq + ");", null);
+                }
                 if (url != null && url.contains("netout.pages.dev")) {
                     if (shellFixJs != null && shellFixJs.length() > 0) {
                         v.evaluateJavascript(shellFixJs, null);
