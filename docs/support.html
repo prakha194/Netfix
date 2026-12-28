@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Support Netfix - sponsor, share the APK | Netfix</title>
+<meta name="description" content="Support Netfix - the free 2.7 MB Netflix-style streaming app for Android. Sponsor on GitHub, buy a coffee, star the repo, or share the Netfix APK with a friend who loves streaming.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://prakha194.github.io/Netfix/support.html">
+<meta name="theme-color" content="#070707">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Azeret+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#070707; --surface:#0f0f10; --surface-2:#161618; --border:rgba(255,255,255,.09);
+  --text:#f4f4f5; --dim:#9b9ba1; --red:#E0242B; --red-soft:rgba(224,36,43,.14);
+  --font: "Bricolage Grotesque", "Segoe UI", sans-serif;
+  --mono: "Azeret Mono", ui-monospace, monospace;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+  font-size:17px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(1100px 520px at 78% -12%, rgba(224,36,43,.16), transparent 60%),
+                   radial-gradient(800px 420px at 0% 22%, rgba(224,36,43,.07), transparent 70%);
+  background-repeat:no-repeat;
+}
+a{color:inherit}
+.wrap{width:min(1120px, 92vw); margin-inline:auto}
+.mono{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--dim)}
+
+header{position:sticky; top:0; z-index:50; backdrop-filter:blur(14px); background:rgba(7,7,7,.72); border-bottom:1px solid var(--border)}
+.nav{display:flex; align-items:center; gap:18px; height:64px}
+.brand{display:flex; align-items:center; gap:10px; font-weight:800; font-size:19px; letter-spacing:-.02em; text-decoration:none}
+.brand img{width:30px; height:30px; border-radius:8px}
+.nav-links{display:flex; gap:22px; margin-left:auto}
+.nav-links a{font-size:14px; color:#6ea8fe; text-decoration:none}
+.nav-links a:hover{color:#a9ccff; text-decoration:underline}
+.nav-avatar{margin-left:16px; display:block; width:36px; height:36px; border-radius:50%; overflow:hidden; border:1px solid var(--border); flex:none}
+.nav-avatar img{width:100%; height:100%; object-fit:cover; display:block}
+@media (max-width:760px){ .nav-links{display:none} .nav-avatar{margin-left:auto} }
+
+main{padding:70px 0 60px}
+.eyebrow{display:inline-flex; align-items:center; gap:10px; border:1px solid var(--border); background:var(--surface); border-radius:999px; padding:7px 14px; margin-bottom:22px}
+.eyebrow i{width:7px; height:7px; border-radius:50%; background:var(--red); display:block}
+h1{font-size:clamp(38px, 6vw, 64px); line-height:.98; letter-spacing:-.035em; font-weight:800; margin:0 0 18px}
+h1 span{color:var(--red)}
+.lede{font-size:clamp(17px, 1.6vw, 20px); color:var(--dim); max-width:56ch; margin:0 0 12px}
+.lede strong{color:var(--text); font-weight:600}
+.big-line{font-size:clamp(18px, 2vw, 23px); font-weight:700; letter-spacing:-.01em; max-width:52ch; margin:26px 0 30px}
+.big-line em{color:var(--red); font-style:normal}
+
+.buttons{display:flex; flex-wrap:wrap; gap:12px; margin-bottom:10px}
+.sbtn{display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-weight:700; font-size:15px;
+  padding:14px 22px; border-radius:11px; border:1px solid transparent; cursor:pointer; transition:transform .15s ease, background .15s ease, filter .15s ease}
+.sbtn:active{transform:scale(.98)}
+.sbtn svg{width:18px; height:18px}
+.sponsor{background:#EA4AAA; color:#fff}
+.sponsor:hover{filter:brightness(1.08)}
+.coffee{background:#FFDD00; color:#111}
+.coffee:hover{filter:brightness(1.05)}
+.star{background:var(--surface); border-color:var(--border); color:var(--text)}
+.star:hover{background:var(--surface-2)}
+.share{background:var(--red); color:#fff}
+.share:hover{background:#f12a32}
+
+.note{margin-top:26px; color:var(--dim); font-size:14px; max-width:60ch}
+.hint{font-family:var(--mono); font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--dim); margin-top:34px}
+
+footer{border-top:1px solid var(--border); padding:40px 0 56px; margin-top:40px}
+.foot{display:flex; flex-wrap:wrap; gap:20px; align-items:center; justify-content:space-between}
+.foot-links{display:flex; gap:18px; flex-wrap:wrap}
+.foot-links a{font-size:14px; color:#6ea8fe; text-decoration:none}
+.foot-links a:hover{color:#a9ccff; text-decoration:underline}
+.foot-bottom{display:flex; flex-wrap:wrap; gap:10px 24px; align-items:baseline; justify-content:space-between; margin-top:22px}
+.foot-bottom p{margin:0}
+.foot-bottom a{color:#6ea8fe; text-decoration:none}
+.foot-bottom a:hover{text-decoration:underline}
+.foot-bottom .copy{color:var(--dim); text-align:right; margin-left:auto}
+@media (max-width:560px){ .foot-bottom .copy{margin-left:0; text-align:left} }
+
+#toast{position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px); opacity:0; pointer-events:none;
+  background:#1b1b1e; border:1px solid var(--border); color:#fff; font-size:14px; font-weight:600;
+  padding:12px 18px; border-radius:999px; transition:opacity .25s ease, transform .25s ease; z-index:100}
+#toast.on{opacity:1; transform:translate(-50%, 0)}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><img src="icon.png" alt="Netfix icon">Netfix</a>
+    <nav class="nav-links">
+      <a href="index.html#screens">Screens</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#install">Install</a>
+      <a href="index.html">Home</a>
+    </nav>
+    <a class="nav-avatar" href="https://github.com/prakha194" target="_blank" rel="noopener" aria-label="Prashant on GitHub">
+      <img src="https://github.com/prakha194.png?size=80" alt="Prashant">
+    </a>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="eyebrow"><i></i><span class="mono">Support Netfix</span></div>
+  <h1>Keep <span>Netfix</span> free.</h1>
+  <p class="lede">Netfix is free, MIT licensed and has no ads, no accounts and no tracking. If it made your evenings better, here is how you can give back.</p>
+
+  <p class="big-line">The <em>biggest support</em> is sharing Netfix with a friend who loves streaming.</p>
+
+  <div class="buttons">
+    <a class="sbtn share" id="share-apk" href="#" role="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      Share Netfix APK
+    </a>
+    <a class="sbtn sponsor" href="https://github.com/sponsors/prakha194" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.5-9.2C.9 8.4 3 5 6.4 5c2 0 3.4 1 4.4 2.4C11.9 6 13.3 5 15.3 5c3.4 0 5.5 3.4 3.9 6.8C19.2 16.4 12 21 12 21Z"/></svg>
+      Sponsor on GitHub
+    </a>
+    <a class="sbtn coffee" href="https://prakha194.github.io/buy-me-a-coffee/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z"/><path d="M16 9h2.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M6 3.5v1.2M10 3.5v1.2"/></svg>
+      Buy me a coffee
+    </a>
+    <a class="sbtn star" href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.56 9.56 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>
+      Star on GitHub
+    </a>
+  </div>
+
+  <p class="note">Sharing sends this link: <strong>prakha194.github.io/Netfix</strong> - it opens the site with the latest APK, so your friend always gets the newest version.</p>
+  <p class="hint">No ads · no accounts · no tracking · MIT licensed</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="index.html"><img src="icon.png" alt="">Netfix</a>
+      <div class="foot-links">
+        <a href="index.html">Home</a>
+        <a href="https://github.com/prakha194/Netfix" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/prakha194/Netfix/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/prakha194/Netfix/blob/main/LICENSE" target="_blank" rel="noopener">MIT licence</a>
+        <a href="https://github.com/prakha194/Netfix/blob/main/README.md" target="_blank" rel="noopener">Readme</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="mono">Not affiliated with Netflix. Built by Prashant (<a href="https://github.com/prakha194" target="_blank" rel="noopener">prakha194</a>).</p>
+      <p class="mono copy">Netfix © All rights reserved</p>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var SITE = 'https://prakha194.github.io/Netfix/';
+  var toast = document.getElementById('toast');
+  var t = null;
+  function say(msg) {
+    toast.textContent = msg;
+    toast.classList.add('on');
+    clearTimeout(t);
+    t = setTimeout(function () { toast.classList.remove('on'); }, 2200);
+  }
+
+  document.getElementById('share-apk').addEventListener('click', function (e) {
+    e.preventDefault();
+    var data = {
+      title: 'Netfix APK',
+      text: 'Netfix - a free 2.7 MB Netflix-style streaming app for Android.',
+      url: SITE
+    };
+    if (navigator.share) {
+      navigator.share(data).catch(function () {});
+      return;
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(SITE).then(function () {
+        say('Link copied - share it with a friend');
+      }, function () { say(SITE); });
+      return;
+    }
+    say(SITE);
+  });
+})();
+</script>
+</body>
+</html>
