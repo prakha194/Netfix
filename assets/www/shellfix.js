@@ -42,6 +42,8 @@
         'background:none!important;display:flex!important;align-items:flex-end!important;' +
         'justify-content:flex-end!important}' +
       '.movie-number svg{display:none!important}' +
+      '@keyframes nlratepop{0%{transform:scale(1)}35%{transform:scale(1.35) rotate(-8deg)}70%{transform:scale(.92)}100%{transform:scale(1)}}' +
+      '.nl-rate-pop svg{animation:nlratepop .45s cubic-bezier(.2,.8,.3,1.2)}' +
       '.nl-rank{display:block;font-family:"Arial Black",Impact,sans-serif;font-size:118px;' +
         'line-height:0.72;font-weight:900;color:transparent;' +
         '-webkit-text-stroke:1.5px rgba(255,255,255,0.40);letter-spacing:-3px;' +
@@ -227,6 +229,57 @@
     setTimeout(function () { history.pushState = ps; }, 0);
   }
 
+
+  /* ---- Rate button: local only, saved per profile, with a pop animation ---- */
+  function ratingKey() {
+    var m = document.getElementById('tmdb-modal');
+    if (!m || !m.dataset) return '';
+    var id = m.dataset.currentMovieId || m.dataset.seriesId || '';
+    return id ? 'r' + id : '';
+  }
+
+  function getRatings() {
+    try { return JSON.parse(localStorage.getItem('nl_ratings') || '{}'); }
+    catch (e) { return {}; }
+  }
+
+  function paintRate(host, on) {
+    var label = host.querySelector('.btn');
+    if (label) label.textContent = on ? 'Rated' : 'Rate';
+    var svg = host.querySelector('svg');
+    if (svg) svg.style.color = on ? '#E0242B' : '';
+    host.setAttribute('data-nl-rated', on ? '1' : '0');
+  }
+
+  function wireRate() {
+    var svgs = document.querySelectorAll('svg[data-icon="ThumbsUpStandard"]');
+    for (var i = 0; i < svgs.length; i++) {
+      var host = svgs[i].closest ? svgs[i].closest('.btn-vertical') : null;
+      if (!host) continue;
+      if (host.getAttribute('data-nl-rate') !== '1') {
+        host.setAttribute('data-nl-rate', '1');
+        host.style.cursor = 'pointer';
+        host.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
+          var key = ratingKey();
+          if (!key) return;
+          var r = getRatings();
+          var on = !r[key];
+          if (on) r[key] = Date.now(); else delete r[key];
+          try { localStorage.setItem('nl_ratings', JSON.stringify(r)); } catch (err) {}
+          paintRate(host, on);
+          host.classList.remove('nl-rate-pop');
+          void host.offsetWidth;
+          host.classList.add('nl-rate-pop');
+          setTimeout(function () { host.classList.remove('nl-rate-pop'); }, 600);
+        });
+      }
+      var k = ratingKey();
+      if (k) paintRate(host, !!getRatings()[k]);
+    }
+  }
+
   function run() {
     injectCss(); killBell(); fixTelegram(); killModal();
     fixBrandIn(document.body);
@@ -238,6 +291,7 @@
     syncPlayer();
     numberRows();
     refreshSpotlight();
+    wireRate();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);

@@ -9,7 +9,7 @@
     { id: 'kids', name: 'Kids', avatar: 'images/Profile4.png', kids: true }
   ];
   /* these localStorage keys are kept separate for every profile */
-  var SCOPED = ['myList', 'continueWatching', 'videoProgress'];
+  var SCOPED = ['myList', 'continueWatching', 'videoProgress', 'nl_ratings'];
 
   function load() {
     try {

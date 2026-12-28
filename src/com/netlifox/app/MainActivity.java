@@ -529,7 +529,7 @@ public class MainActivity extends Activity {
 
     private static final String[] BRIDGE_HOSTS = {
             "raw.githubusercontent.com/", "workers.dev/", "hls.lol/",
-            "ipapi.co/", "themoviedb.org/"
+            "ipapi.co/", "themoviedb.org/", "cinewave.qzz.io/"
     };
 
     private boolean bridgeAllowed(String url) {
